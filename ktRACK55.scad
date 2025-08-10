@@ -8,19 +8,24 @@ gap2 = 0.002;
 
 th = 2;
 
-//TOP();
-//BOTTOM();
+
 
 difference()
 {
     union()
     {
         translate([0-45+th, 0, -2-th]) cube([45+45+th+38+45, 50, 12+th]);
+        translate([(45+0.5)/2+th-45/2-th, 0, -2-th]) cube([45+0.5+th*2, 56.15+0.5+th*2, 12+th]);
     }
     translate([-45+45/2+th, 50/2, -12.5+11]) SWBT_UNIT();
-    translate([45/2+th, 40/2+th, th]) BUTTON_UNIT();
+    translate([45/2+th, 40/2+th, th-1]) BUTTON_UNIT_UGREEN();
     translate([45/2+th+38+th, 50-24.6/2-2, 12-th-9.5]) M5ATOM_UNIT();
     translate([45/2+38+45, 50/2, -2]) AQARA_UNIT();
+    
+    
+    //translate([-100, 0, -2-th]) cube([100, 100, 100]);
+    //translate([45+th*2, 0, -2-th]) cube([100, 100, 100]);
+    //translate([0, 0, -100-1]) cube([100, 100, 100]);
 }
 
 
@@ -64,7 +69,7 @@ difference()
     }
     translate([50, 50/2-(18*2)/2, 4.5-gap1]) cube([19*1, 18*2, 11]);
     
-    translate([45/2+th, 40/2+th, th]) BUTTON_UNIT();
+    translate([45/2+th, 40/2+th, th]) BUTTON_UNIT_UGREEN();
     translate([50+19/2,      50/2+18/2, 4.5]) SW_UNIT();
     translate([50+19/2,      50/2-18/2, 4.5]) SW_UNIT();
     
@@ -94,6 +99,20 @@ difference()
     translate([ 21, 29, 0]) cylinder(h=11, r=30/2, $fn=100);
     translate([-21, 29, 0]) cylinder(h=11, r=30/2, $fn=100);
 
+}
+}
+
+module BUTTON_UNIT_UGREEN()
+{
+difference()
+{
+    union()
+    {
+        translate([-6/2, -41/2+56, 0]) cube([6, 10, 13]);
+        translate([-(45+0.5)/2, -41/2, 0]) cube([45+0.5, (56.15+0.5), 13]);
+
+        translate([-25/2, -25/2, -50+gap1]) cube([25, 25, 50]);
+    }
 }
 }
 
